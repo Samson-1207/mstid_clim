@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "TID-climatology"
+version = "0.1.0"
+authors = [
+  { name="Example Author", email="obviously_not_my_email@example.com" },
+]
+description = "A small example package"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "GPL-3.0-or-later"
+
+dependencies=[
+    "numpy>=1.24",
+    "pandas",
+    "h5py",
+    "geospacelab",
+    "matplotlib",
+    "pillow",
+    "scipy>=1.10",
+    ]
+ 

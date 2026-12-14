@@ -1,0 +1,13 @@
+__pycache__/
+mstid_*/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+env/
+.DS_Store
+*.egg-info/
+
+# artifacts
+/build
