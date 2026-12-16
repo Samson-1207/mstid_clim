@@ -132,7 +132,7 @@ def plot_statistics(results, save_path=None):
         a.set_ylabel("# of windows")
         a.yaxis.set_major_locator(MaxNLocator(integer=True))
 
-    hist(2, "phase_speed", np.arange(0, 300, 50), "Phase speed, m/s")
+    hist(2, "phase_speed", np.arange(0, 300, 20), "Phase speed, m/s")
     ax = fig.add_subplot(2, 3, 3, projection="polar")
     ax.set_theta_zero_location("N")
     ax.set_theta_direction(-1)
