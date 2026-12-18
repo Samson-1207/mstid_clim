@@ -2,8 +2,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 import pandas as pd
-from scipy.signal import savgol_filter
-from download_los import LOS_NAME
+from .download_los import LOS_NAME
 
 
 def read_stations(csv_file):

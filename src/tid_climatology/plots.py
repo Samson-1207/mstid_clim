@@ -55,7 +55,7 @@ def make_gif(grid_file, kind, gif_file, dtec_lim=2, sec_per_frame=0.2):
     frames_idx = [i for i in range(len(times)) if np.isfinite(cube[i]).any()]
 
     fig, ax = plt.subplots(figsize=(8, 6), dpi=120)
-    mesh=draw(ax, cube[frames_idx[0]], lat_edges, lon_edges, kind, dtec_lim, np.nanpercentile(tec, [2, 98]))
+    draw(ax, cube[frames_idx[0]], lat_edges, lon_edges, kind, dtec_lim, np.nanpercentile(tec, [2, 98]))
     frames = []
 
     for i in frames_idx:
@@ -144,8 +144,7 @@ def plot_statistics(results, save_path=None):
     hist(6, "activity_percent", 20, "Activity, %")
 
     if save_path is not None:
-         fig.savefig(save_path, dpi=120)
-
-    #plt.show()
-
- 
+        try:
+            fig.savefig(save_path, dpi=120)
+        finally:
+            plt.close(fig)
