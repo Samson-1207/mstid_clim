@@ -21,6 +21,7 @@ dependencies=[
     "pandas",
     "h5py",
     "geospacelab",
+    "cartopy",  # Imported by GeospaceLAB even for data downloads.
     "matplotlib",
     "pillow",
     "scipy>=1.10",
