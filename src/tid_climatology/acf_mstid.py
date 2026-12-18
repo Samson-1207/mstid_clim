@@ -3,7 +3,7 @@ import h5py
 import numpy as np
 import pandas as pd
 
-from plots import plot_acf_map, plot_track
+from .plots import plot_acf_map, plot_track
 
 TABLE_COLUMNS = ["date", "UT", "activity_percent", "coverage", "valid_lags", "median_acf",
                  "phase_speed", "azimuth_deg", "period_min", "period_r2", "wavelength_km",
@@ -184,7 +184,7 @@ def activity(dtec_box, tec_box, times, center_time):
 
 def estimate_period(cube, geo, min_pairs=50, trial_periods=np.arange(15, 60.5, 2), max_lag_min=75):
     lags = np.arange(0, max_lag_min + geo["dt_min"], geo["dt_min"])
-    y = np.array([acf_map(cube, float(l), geo, min_pairs, False, 0, 0)[0][0, 0] for l in lags])
+    y = np.array([acf_map(cube, float(lag), geo, min_pairs, False, 0, 0)[0][0, 0] for lag in lags])
     g = np.isfinite(y)
     x, y = lags[g], y[g]
     if len(x) < 4:
