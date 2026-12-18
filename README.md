@@ -13,8 +13,14 @@ The analysis stores its own inputs and outputs under `--work-dir`.
 
 ## Run unattended
 
+Run one day in the foreground to verify downloads and disk usage before launching the full range.
+
+```bash
+mstid-clim --start-date 2020-02-13 --end-date 2020-02-13 \
+  --stations-csv nordic_gnss_sites.csv --work-dir /path/to/mstid_data
+```
+
 Use the server's batch scheduler when available, or launch from the shell with `nohup`.
-Run one day first to verify downloads and disk usage before launching the full range.
 
 ```bash
 nohup mstid-clim --start-date 2020-02-13 --end-date 2020-02-29 \
