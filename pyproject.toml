@@ -9,7 +9,6 @@ authors = [
   { name="Example Author", email="obviously_not_my_email@example.com" },
 ]
 description = "A small example package"
-readme = "README.md"
 requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -26,4 +25,6 @@ dependencies=[
     "pillow",
     "scipy>=1.10",
     ]
- 
+
+[project.scripts]
+mstid-clim = "tid_climatology.cli:main"
