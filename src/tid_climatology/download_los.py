@@ -1,6 +1,7 @@
-import re 
+import re
 from pathlib import Path
-import pandas as pd 
+
+import pandas as pd
 from geospacelab.datahub.sources.madrigal.gnss.tecmap.downloader import Downloader
 
 LOS_NAME = re.compile(r"^(?:los_|GNSS_TEC_LOS_)(\d{8})\.(\d{3})\.h5$")
@@ -18,7 +19,7 @@ def download_los(date, raw_dir):
     los_file = find_los(date, raw_dir)
     if los_file is not None:
         return los_file
+
     day = pd.Timestamp(date).to_pydatetime().replace(tzinfo=None)
     Downloader(day, day, file_type="TEC-LOS", data_file_root_dir = Path(raw_dir))
     return find_los(date, raw_dir)
- 
