@@ -1,0 +1,9 @@
+# Use an existing, writable directory on the server.
+[datahub]
+data_root_dir = "/path/to/geospacelab-data"
+
+# Fill in the contact details Madrigal should receive for downloads.
+[datahub.madrigal]
+user_fullname = ""
+user_email = ""
+user_affiliation = ""
