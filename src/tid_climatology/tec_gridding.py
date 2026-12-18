@@ -1,9 +1,10 @@
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import h5py
 import numpy as np
 import pandas as pd
 from .download_los import LOS_NAME
-
 
 def read_stations(csv_file):
     df = pd.read_csv(csv_file)
@@ -129,9 +130,13 @@ def grid_day(los_file, grid_dir, stations, lat_range=(52, 72), lon_range=(5, 35)
     grid = grid_tec_dtec(df, lat_range, lon_range, grid_dlat, grid_dlon, cadence)
     Path(grid_dir).mkdir(parents=True, exist_ok=True)
     h5_file = Path(grid_dir) / grid_file_name(los_file, cadence)
-    save_grid(grid, h5_file, {
+    attrs = {
         "source_file": Path(los_file).name, "detrend_window": detrend_window,
         "detrend_min_periods": detrend_min_periods, "grid_dlat_deg": grid_dlat, "grid_dlon_deg": grid_dlon,
         "plot_cadence": cadence, "elevation_min_deg": elv_min,
-        "latitude_range_deg": lat_range, "longitude_range_deg": lon_range})
+        "latitude_range_deg": lat_range, "longitude_range_deg": lon_range}
+    with TemporaryDirectory(dir=grid_dir) as temporary:
+        pending = Path(temporary) / h5_file.name
+        save_grid(grid, pending, attrs)
+        pending.replace(h5_file)
     return h5_file
